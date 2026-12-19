@@ -1,0 +1,96 @@
+from dataclasses import dataclass, field
+import re
+import sympy
+from sympy.parsing.latex import parse_latex
+from sympy.parsing.latex.errors import LaTeXParsingError
+from sympy.printing.pycode import pycode
+
+from src.validator import validate_python_syntax
+
+
+@dataclass
+class TranslationResult:
+    success: bool
+    python_code: str | None = None
+    expression: str | None = None
+    variables: list[str] = field(default_factory=list)
+    error: str | None = None
+
+
+# Strip common math delimiters and surrounding whitespace.
+def _normalize_latex(raw: str) -> str:
+    cleaned = raw.strip()
+    patterns = [
+        (r"^\$\$(.*)\$\$$", r"\1"),
+        (r"^\$(.*)\$$", r"\1"),
+        (r"^\\\[(.*)\\\]$", r"\1"),
+        (r"^\\\((.*)\\\)$", r"\1"),
+    ]
+    for pattern, repl in patterns:
+        cleaned = re.sub(pattern, repl, cleaned, flags=re.DOTALL).strip()
+
+    return cleaned
+
+
+# Catch unclosed or extra curly braces early (a common OCR failure).
+def _has_balanced_braces(text: str) -> bool:
+    depth = 0
+    for ch in text:
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth < 0:
+                return False
+    return depth == 0
+
+
+# Convert a LaTeX formula string into a standalone Python function.
+def latex_to_python(latex: str, func_name: str = "formula") -> TranslationResult:
+    cleaned = _normalize_latex(latex)
+
+    if not cleaned:
+        return TranslationResult(success=False, error="Input LaTeX is empty.")
+
+    if not _has_balanced_braces(cleaned):
+        return TranslationResult(success=False, error="Unbalanced curly braces in LaTeX.")
+
+    try:
+        parsed = parse_latex(cleaned)
+    except (LaTeXParsingError, SyntaxError, ValueError, TypeError) as exc:
+        return TranslationResult(success=False, error=f"Failed to parse LaTeX: {exc}")
+
+    # If the formula is an equation like y = x^2 + 1, use the right-hand side as the body.
+    if isinstance(parsed, sympy.Equality):
+        target_expr = parsed.rhs
+    else:
+        target_expr = parsed
+
+    variables = sorted(str(sym) for sym in target_expr.free_symbols)
+    py_expr = pycode(target_expr)
+
+    args = ", ".join(variables)
+    lines = []
+    if "math." in py_expr:
+        lines.append("import math")
+        lines.append("")
+    lines.append(f"def {func_name}({args}):")
+    lines.append(f"    return {py_expr}")
+
+    code = "\n".join(lines)
+
+    validation = validate_python_syntax(code)
+    if not validation.is_valid:
+        return TranslationResult(
+            success=False,
+            expression=py_expr,
+            variables=variables,
+            error=f"Generated invalid Python: {validation.error}",
+        )
+
+    return TranslationResult(
+        success=True,
+        python_code=code,
+        expression=py_expr,
+        variables=variables,
+    )
