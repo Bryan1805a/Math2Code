@@ -1,7 +1,0 @@
-# Core dependencies for the formula -> Python pipeline.
-sympy==1.14.0
-# sympy 1.14's LaTeX parser requires antlr runtime 4.11.x specifically.
-antlr4-python3-runtime==4.11.1
-
-# Dev / testing
-pytest
