@@ -41,6 +41,12 @@ def detect_ocr_anomalies(latex: str, max_length: int = 300) -> str | None:
     if re.search(r"\b([a-zA-Z]+)(?:\s+\1){4,}\b", cleaned):
         return "Repeated token loop detected."
 
+    # Formula OCR sometimes reads "×" as a standalone "x" (e.g. "(20-8) x 3+5").
+    # Only flag it when whitespace isolates it between numeric/parenthesized
+    # operands, so real algebra such as "2x + 3" or "2 x + 3" is left alone.
+    if re.search(r"(?<=[0-9)])\s+x\s+(?=[0-9(])", cleaned):
+        return "Standalone 'x' looks like a misread multiplication operator."
+
     return None
 
 
