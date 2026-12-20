@@ -31,6 +31,7 @@ def load_labels(labels_path: Path) -> dict[str, str]:
 
 
 def main() -> None:
+    # Create argparse instance
     parser = argparse.ArgumentParser(description="Evaluate local Math2Code pipeline on image batch.")
     parser.add_argument("--images-dir", default="eval/images")
     parser.add_argument("--preprocessed-dir", default="eval/preprocessed")
@@ -41,6 +42,7 @@ def main() -> None:
     parser.add_argument("--no-threshold", action="store_true")
     args = parser.parse_args()
 
+    # Check image directory location
     images_dir = Path(args.images_dir)
     if not images_dir.exists():
         raise SystemExit(f"Images directory not found: {images_dir}")
@@ -59,6 +61,7 @@ def main() -> None:
     exact_matches = 0
 
     for img_path in image_paths:
+        # Check preprocess param
         if args.no_preprocess:
             target_path = img_path
         else:
@@ -68,6 +71,7 @@ def main() -> None:
                 use_threshold=not args.no_threshold,
             )
 
+        # Routing to local OCR or API
         res = router.route(str(target_path))
         status_counts[res.status] += 1
         if res.failure_stage:
@@ -97,6 +101,7 @@ def main() -> None:
         )
         print(f"[{res.status:12}] {img_path.name} -> {res.ocr.latex!r} ({res.failure_stage or 'ok'})")
 
+    # Create result csv file
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf-8", newline="") as f:
