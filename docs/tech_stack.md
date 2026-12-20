@@ -3,4 +3,4 @@ Module,Recommended Option,Why It Fits
 2. Local OCR,Pix2Text (mfr-1.5) or a fine-tuned TrOCR,"Pix2Text is a lightweight, open-source Python tool specifically built around small models for formula recognition (and even has built-in VLM endpoint support if you want to plug in an API backend). For pure handwriting focus, TrOCR-based math pipelines are a common baseline to run or fine-tune."
 2. Cloud API OCR,Mathpix API or a Multimodal Vision API,"Mathpix is purpose-built for handwritten and multi-line STEM equations from phone photos. Alternatively, a general vision-capable LLM API can return LaTeX directly—and optionally handle Module 3 (Python code) in the same call for complex expressions."
 3. LaTeX → Python,SymPy (parse_latex + lambdify),"Deterministic, free, and great for testing equivalence. Reserve an LLM call only if SymPy fails or if the equation involves constructs like custom piecewise loops or matrices."
-4. UI,Streamlit or Gradio,Lets you build the 3-column human-in-the-loop view (cropped image
+4. UI,Streamlit or Gradio,Lets you build the 3-column human-in-the-loop view (cropped image)
