@@ -1,6 +1,8 @@
 from dataclasses import dataclass, field
 import re
 import sympy
+from sympy.core.relational import Relational
+from sympy.logic.boolalg import Boolean
 from sympy.parsing.latex import parse_latex
 from sympy.parsing.latex.errors import LaTeXParsingError
 from sympy.printing.pycode import pycode
@@ -66,6 +68,18 @@ def latex_to_python(latex: str, func_name: str = "formula") -> TranslationResult
     # If the formula is an equation like y = x^2 + 1, use the right-hand side as the body.
     if isinstance(parsed, sympy.Equality):
         target_expr = parsed.rhs
+    elif isinstance(parsed, (Relational, Boolean)):
+        # Inequalities and non-equality relations are not equations we can turn
+        # into a single Python expression; let the router escalate them.
+        # Constant-only relations such as "81 \neq 9" are evaluated by SymPy to
+        # BooleanTrue/BooleanFalse, so reject those results as well.
+        return TranslationResult(
+            success=False,
+            error=(
+                "Unsupported relational expression "
+                f"({type(parsed).__name__}): only equations using '=' are supported."
+            ),
+        )
     else:
         target_expr = parsed
 
