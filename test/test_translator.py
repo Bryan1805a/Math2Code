@@ -67,6 +67,13 @@ def test_unbalanced_braces_fails():
     assert "Unbalanced" in res.error
 
 
+@pytest.mark.parametrize("bad_latex", [r"x^", r"x +"])
+def test_malformed_latex_fails_instead_of_recovering(bad_latex):
+    res = latex_to_python(bad_latex)
+    assert res.success is False
+    assert res.error is not None
+
+
 def test_numerical_equivalence():
     res = latex_to_python(r"\frac{-b + \sqrt{b^2 - 4ac}}{2a}")
     assert res.success is True

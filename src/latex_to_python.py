@@ -56,7 +56,10 @@ def latex_to_python(latex: str, func_name: str = "formula") -> TranslationResult
         return TranslationResult(success=False, error="Unbalanced curly braces in LaTeX.")
 
     try:
-        parsed = parse_latex(cleaned)
+        # strict=True is required: the ANTLR backend otherwise silently recovers
+        # from malformed input (e.g. "x^" is parsed as just "x") instead of
+        # raising LaTeXParsingError.
+        parsed = parse_latex(cleaned, strict=True)
     except (LaTeXParsingError, SyntaxError, ValueError, TypeError) as exc:
         return TranslationResult(success=False, error=f"Failed to parse LaTeX: {exc}")
 
