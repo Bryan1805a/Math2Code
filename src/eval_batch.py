@@ -1,0 +1,123 @@
+import argparse
+from collections import Counter
+import csv
+from pathlib import Path
+import re
+
+from src.ocr.local_ocr import LocalFormulaOCR
+from src.preprocess import preprocess_image
+from src.router import MathRouter
+
+IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
+
+
+def _compact_latex(text: str) -> str:
+    stripped = text.strip().strip("$").strip()
+    return re.sub(r"\s+", "", stripped)
+
+
+def load_labels(labels_path: Path) -> dict[str, str]:
+    if not labels_path.exists():
+        return {}
+    labels: dict[str, str] = {}
+    with labels_path.open("r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            name = (row.get("filename") or "").strip()
+            truth = (row.get("ground_truth_latex") or "").strip()
+            if name and truth:
+                labels[name] = truth
+    return labels
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Evaluate local Math2Code pipeline on image batch.")
+    parser.add_argument("--images-dir", default="eval/images")
+    parser.add_argument("--preprocessed-dir", default="eval/preprocessed")
+    parser.add_argument("--labels", default="eval/labels.csv")
+    parser.add_argument("--out", default="eval/results.csv")
+    parser.add_argument("--min-confidence", type=float, default=0.70)
+    parser.add_argument("--no-preprocess", action="store_true")
+    parser.add_argument("--no-threshold", action="store_true")
+    args = parser.parse_args()
+
+    images_dir = Path(args.images_dir)
+    if not images_dir.exists():
+        raise SystemExit(f"Images directory not found: {images_dir}")
+
+    image_paths = sorted(p for p in images_dir.iterdir() if p.suffix.lower() in IMAGE_EXTENSIONS)
+    if not image_paths:
+        raise SystemExit(f"No images found in {images_dir}")
+
+    labels = load_labels(Path(args.labels))
+    router = MathRouter(LocalFormulaOCR(), min_confidence=args.min_confidence)
+
+    rows = []
+    status_counts: Counter[str] = Counter()
+    stage_counts: Counter[str] = Counter()
+    labeled_total = 0
+    exact_matches = 0
+
+    for img_path in image_paths:
+        if args.no_preprocess:
+            target_path = img_path
+        else:
+            target_path = preprocess_image(
+                img_path,
+                Path(args.preprocessed_dir) / img_path.name,
+                use_threshold=not args.no_threshold,
+            )
+
+        res = router.route(str(target_path))
+        status_counts[res.status] += 1
+        if res.failure_stage:
+            stage_counts[res.failure_stage] += 1
+
+        truth = labels.get(img_path.name, "")
+        exact_match = ""
+        if truth:
+            labeled_total += 1
+            is_match = _compact_latex(res.ocr.latex) == _compact_latex(truth)
+            exact_match = str(is_match)
+            if is_match:
+                exact_matches += 1
+
+        rows.append(
+            {
+                "filename": img_path.name,
+                "status": res.status,
+                "failure_stage": res.failure_stage or "",
+                "escalation_reason": res.escalation_reason or "",
+                "confidence": "" if res.ocr.confidence is None else f"{res.ocr.confidence:.3f}",
+                "latency_ms": f"{res.ocr.latency_ms:.1f}",
+                "predicted_latex": res.ocr.latex,
+                "ground_truth_latex": truth,
+                "exact_match": exact_match,
+            }
+        )
+        print(f"[{res.status:12}] {img_path.name} -> {res.ocr.latex!r} ({res.failure_stage or 'ok'})")
+
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with out_path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(rows)
+
+    total = len(image_paths)
+    solved = status_counts["SOLVED_LOCAL"]
+    escalated = status_counts["NEED_API"]
+    print("\n--- Evaluation Summary ---")
+    print(f"Total:        {total}")
+    print(f"SOLVED_LOCAL: {solved} ({solved / total:.0%})")
+    print(f"NEED_API:     {escalated} ({escalated / total:.0%})")
+    
+    if stage_counts:
+        print("Escalation breakdown:", dict(stage_counts))
+    if labeled_total:
+        print(f"Exact LaTeX match: {exact_matches}/{labeled_total} ({exact_matches / labeled_total:.0%})")
+    print(f"Saved report to: {out_path}")
+
+
+if __name__ == "__main__":
+    main()
