@@ -42,6 +42,16 @@ def test_equation_uses_rhs():
     assert "def formula(x):" in res.python_code
 
 
+def test_left_right_delimiters_are_ignored():
+    res = latex_to_python(r"\left( 10 \times2 \right)-\left( 3 \times4 \right)")
+    assert res.success is True
+    assert res.error is None
+
+    namespace = {}
+    exec(res.python_code, namespace)
+    assert namespace["formula"]() == 8
+
+
 def test_strips_dollar_delimiters():
     res = latex_to_python(r"$$x + y$$")
     assert res.success is True
