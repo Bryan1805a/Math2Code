@@ -31,6 +31,9 @@ def _normalize_latex(raw: str) -> str:
     for pattern, repl in patterns:
         cleaned = re.sub(pattern, repl, cleaned, flags=re.DOTALL).strip()
 
+    # \left/\right only control delimiter sizing, so they are noise for parsing.
+    cleaned = re.sub(r"\\(left|right)\s*", "", cleaned)
+
     return cleaned
 
 
