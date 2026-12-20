@@ -79,6 +79,7 @@ def latex_to_python(latex: str, func_name: str = "formula") -> TranslationResult
 
     code = "\n".join(lines)
 
+    # Check the valid python syntax
     validation = validate_python_syntax(code)
     if not validation.is_valid:
         return TranslationResult(
