@@ -1,5 +1,7 @@
+import pytest
+
 from src.ocr.base import OCRResult
-from src.router import MathRouter
+from src.router import MathRouter, detect_ocr_anomalies
 
 
 class FakeOCR:
@@ -79,3 +81,30 @@ def test_sympy_parse_error_escalates():
     res = MathRouter(ocr).route("dummy.png")
     assert res.status == "NEED_API"
     assert res.failure_stage == "translation_failed"
+
+
+@pytest.mark.parametrize(
+    "latex",
+    [r"( 20-8 ) x 3+5", r"2 x 3", r"(2 + 3) x 4", r"2 x (3 + 4)"],
+)
+def test_standalone_x_as_multiplication_escalates(latex):
+    ocr = FakeOCR(OCRResult(latex=latex, confidence=0.95))
+    res = MathRouter(ocr).route("dummy.png")
+    assert res.status == "NEED_API"
+    assert res.failure_stage == "ocr_sanity_gate"
+    assert "multiplication" in (res.escalation_reason or "").lower()
+
+
+@pytest.mark.parametrize(
+    "latex",
+    [r"2x + 3", r"2 x + 3", r"x^2 + 3x - 5", r"(x + 1)(x - 1)", r"y = 2x + 3"],
+)
+def test_real_algebra_with_x_is_not_flagged(latex):
+    assert detect_ocr_anomalies(latex) is None
+
+
+def test_real_algebra_with_x_still_solves_locally():
+    ocr = FakeOCR(OCRResult(latex=r"2x + 3", confidence=0.95))
+    res = MathRouter(ocr).route("dummy.png")
+    assert res.status == "SOLVED_LOCAL"
+    assert res.translation is not None and res.translation.success

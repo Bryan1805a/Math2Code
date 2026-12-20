@@ -4,6 +4,9 @@ import csv
 from pathlib import Path
 import re
 
+import sympy
+from sympy.parsing.latex import parse_latex
+
 from src.ocr.local_ocr import LocalFormulaOCR
 from src.preprocess import preprocess_image
 from src.router import MathRouter
@@ -12,8 +15,37 @@ IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
 
 
 def _compact_latex(text: str) -> str:
+    """Return a canonical representation for LaTeX equality comparisons.
+
+    OCR and the ground-truth labels spell the same operators differently
+    (``\\times`` vs ``*``, ``\\div`` vs ``÷``), and may add redundant
+    parentheses or spacing. For parseable formulas, compare the SymPy
+    expression structure so those formatting differences do not count as
+    recognition errors. Unparseable text falls back to a compact string.
+    """
     stripped = text.strip().strip("$").strip()
-    return re.sub(r"\s+", "", stripped)
+    stripped = stripped.replace("−", "-").replace("–", "-")
+    stripped = re.sub(r"\\(?:left|right)(?![A-Za-z])", "", stripped)
+    stripped = re.sub(r"\\(?:quad|qquad)(?![A-Za-z])", "", stripped)
+    stripped = re.sub(r"\\[,;:!]", "", stripped)
+    stripped = re.sub(r"\\times(?![A-Za-z])", "*", stripped)
+    stripped = re.sub(r"\\(?:cdot|ast)(?![A-Za-z])", "*", stripped)
+    stripped = re.sub(r"\\div(?![A-Za-z])", "/", stripped)
+    stripped = (
+        stripped.replace("×", "*")
+        .replace("·", "*")
+        .replace("⋅", "*")
+        .replace("÷", "/")
+        .replace("~", "")
+    )
+    compact = re.sub(r"\s+", "", stripped)
+
+    try:
+        # strict=True keeps malformed OCR from being silently "recovered".
+        expression = parse_latex(compact, strict=True)
+    except Exception:
+        return compact
+    return sympy.srepr(expression)
 
 
 def load_labels(labels_path: Path) -> dict[str, str]:

@@ -67,6 +67,25 @@ def test_unbalanced_braces_fails():
     assert "Unbalanced" in res.error
 
 
+@pytest.mark.parametrize(
+    "bad_latex",
+    [
+        r"x \neq 1",
+        r"x < 1",
+        r"x > 1",
+        r"x \leq 1",
+        r"x \geq 1",
+        r"81 \neq9",
+        r"2 < 3",
+        r"2 \geq 3",
+    ],
+)
+def test_non_equality_relations_are_rejected(bad_latex):
+    res = latex_to_python(bad_latex)
+    assert res.success is False
+    assert "relation" in (res.error or "").lower()
+
+
 @pytest.mark.parametrize("bad_latex", [r"x^", r"x +"])
 def test_malformed_latex_fails_instead_of_recovering(bad_latex):
     res = latex_to_python(bad_latex)
