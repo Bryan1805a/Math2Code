@@ -1,61 +1,61 @@
 filename,status,failure_stage,escalation_reason,confidence,latency_ms,predicted_latex,ground_truth_latex,exact_match
-1.png,SOLVED_LOCAL,,,,8440.9,3+4,3 + 4,True
-10.png,SOLVED_LOCAL,,,,156.9,8-1,8 - 1,True
-11.png,SOLVED_LOCAL,,,,163.8,12+7,12 + 7,True
-12.png,SOLVED_LOCAL,,,,168.7,25+13,25 + 13,True
-13.png,SOLVED_LOCAL,,,,171.1,48+36,48 + 36,True
-14.png,SOLVED_LOCAL,,,,169.7,102+59,102 + 59,True
-15.png,SOLVED_LOCAL,,,,194.7,523+178,523 + 178,True
-16.png,SOLVED_LOCAL,,,,165.4,18-9,18 - 9,True
-17.png,SOLVED_LOCAL,,,,179.6,112-27,42 - 27,False
-18.png,SOLVED_LOCAL,,,,176.3,112-27,42 - 27,False
-19.png,SOLVED_LOCAL,,,,181.2,300-123,300 - 123,True
-2.png,SOLVED_LOCAL,,,,158.9,8-5,8 - 5,True
-20.png,SOLVED_LOCAL,,,,195.8,892-456,892 - 456,True
-21.png,SOLVED_LOCAL,,,,170.0,6 \times7,6 * 7,True
-22.png,SOLVED_LOCAL,,,,154.2,8 \times9,8 * 9,True
-23.png,SOLVED_LOCAL,,,,175.7,15 \times4,15 * 4,True
-24.png,SOLVED_LOCAL,,,,182.3,32 \times5,32 * 5,True
-25.png,SOLVED_LOCAL,,,,176.4,123 \times3,123 * 3,True
-26.png,SOLVED_LOCAL,,,,190.3,81 \div9,81 ÷ 9,True
-27.png,SOLVED_LOCAL,,,,182.1,72 \div8,72 ÷ 8,True
-28.png,SOLVED_LOCAL,,,,195.1,144 \div12,144 ÷ 12,True
-29.png,SOLVED_LOCAL,,,,192.4,300 \div15,300 ÷ 15,True
-3.png,SOLVED_LOCAL,,,,174.8,6 \times2,6 * 2,True
-30.png,SOLVED_LOCAL,,,,194.9,980 \div14,980 ÷ 14,True
-31.png,SOLVED_LOCAL,,,,169.8,5+4 \times2,5 + 4 * 2,True
-32.png,SOLVED_LOCAL,,,,174.6,( 8+4 ) \div2,( 8 + 4 ) ÷ 2,True
-33.png,SOLVED_LOCAL,,,,171.3,3 \times( 7-2 ),3 * (7 - 2),True
-34.png,SOLVED_LOCAL,,,,186.8,9+12 \div3,9  + 12 ÷ 3,True
-35.png,SOLVED_LOCAL,,,,183.7,( 25-3 ) \times2,(25 - 3) * 2,True
-36.png,SOLVED_LOCAL,,,,175.1,3 \times3 \times3,3 * 3 * 3,True
-37.png,SOLVED_LOCAL,,,,175.0,4 \times4 \times2-3,4 *4 * 2 - 3,True
-38.png,SOLVED_LOCAL,,,,174.5,0.5+0.3,0.5 + 0.3,True
-39.png,SOLVED_LOCAL,,,,180.9,2.7-1.4,2.7 - 1.4,True
-4.png,SOLVED_LOCAL,,,,174.2,9 \div3,9 ÷ 3,True
-40.png,SOLVED_LOCAL,,,,166.3,3.6+2,3.6 + 2,True
-41.png,SOLVED_LOCAL,,,,177.2,7.2 \div1.2,7.2 ÷ 1.2,True
-42.png,SOLVED_LOCAL,,,,167.3,5.5+2.5,5.5 + 2.5,True
-43.png,SOLVED_LOCAL,,,,204.4,( 10+5 ) \times2-6,(10 + 5 ) * 2 - 6,True
-44.png,SOLVED_LOCAL,,,,253.2,3 \times( 4+6 ) \div2,3* (4 + 6) ÷ 2,True
-45.png,SOLVED_LOCAL,,,,232.7,50 \div( 5+5 ) \times3,50 ÷ (5 + 5) * 4,False
-46.png,NEED_API,ocr_sanity_gate,Standalone 'x' looks like a misread multiplication operator.,,204.7,( 20-8 ) x 3+5,(20 - 8 ) * 3 + 5,True
-47.png,SOLVED_LOCAL,,,,220.8,100-( 25+15 ) \times2,100 - (25 + 15) * 2,True
-48.png,SOLVED_LOCAL,,,,149.8,121+7,14 + 7,False
-49.png,SOLVED_LOCAL,,,,161.3,55-23,55 - 23,True
-5.png,NEED_API,translation_failed,Unsupported relational expression (BooleanTrue): only equations using '=' are supported.,,178.0,7 \neq2,7 + 2,False
-50.png,SOLVED_LOCAL,,,,183.4,8 \times6,8 * 6,True
-51.png,SOLVED_LOCAL,,,,163.6,64 \div8,64 ÷ 8,True
-52.png,SOLVED_LOCAL,,,,195.5,( 12+6 ) \times2,(12 + 6 ) * 2,True
-53.png,SOLVED_LOCAL,,,,211.5,125 \div( 5 \times5 ),125 ÷ (5 * 5),True
-54.png,SOLVED_LOCAL,,,,181.6,9 \times9-20,9 * 9 - 20,True
-55.png,SOLVED_LOCAL,,,,196.0,20 \div50+8,(20 ÷ 50) + 8,True
-56.png,SOLVED_LOCAL,,,,197.2,( 18-3 ) \times4,(18 - 3) * 4,True
-57.png,SOLVED_LOCAL,,,,223.5,( 10 \times2 )-( 3 \times4 ),(10 * 2 ) - (3 * 4),True
-58.png,SOLVED_LOCAL,,,,214.9,( 9+1 ) \times( 9-1 ),(9 + 1) * (9 - 1),True
-59.png,SOLVED_LOCAL,,,,199.2,4 \times( 3+5 )-7,4 * (3 + 5) - 7,True
-6.png,SOLVED_LOCAL,,,,151.4,10-x,(10 - 4),False
-60.png,SOLVED_LOCAL,,,,171.2,8 \times( 7-3 ),8 * (7 - 3),True
-7.png,SOLVED_LOCAL,,,,167.1,5 \times3,5 * 3,True
-8.png,SOLVED_LOCAL,,,,181.7,12 \div y,12 ÷ 4,False
-9.png,SOLVED_LOCAL,,,,146.2,2+6,2 + 6,True
+1.png,SOLVED_LOCAL,,,,7430.9,3+4,3 + 4,True
+10.png,SOLVED_LOCAL,,,,134.7,8-1,8 - 1,True
+11.png,SOLVED_LOCAL,,,,166.3,12+7,12 + 7,True
+12.png,SOLVED_LOCAL,,,,167.4,25+13,25 + 13,True
+13.png,SOLVED_LOCAL,,,,170.4,48+36,48 + 36,True
+14.png,SOLVED_LOCAL,,,,166.8,102+59,102 + 59,True
+15.png,SOLVED_LOCAL,,,,179.9,523+178,523 + 178,True
+16.png,SOLVED_LOCAL,,,,157.4,18-9,18 - 9,True
+17.png,SOLVED_LOCAL,,,,165.9,112-27,42 - 27,False
+18.png,SOLVED_LOCAL,,,,155.8,112-27,42 - 27,False
+19.png,SOLVED_LOCAL,,,,158.4,300-123,300 - 123,True
+2.png,SOLVED_LOCAL,,,,141.4,8-5,8 - 5,True
+20.png,SOLVED_LOCAL,,,,185.8,892-456,892 - 456,True
+21.png,SOLVED_LOCAL,,,,156.2,6 \times7,6 * 7,True
+22.png,SOLVED_LOCAL,,,,158.5,8 \times9,8 * 9,True
+23.png,SOLVED_LOCAL,,,,148.2,15 \times4,15 * 4,True
+24.png,SOLVED_LOCAL,,,,152.9,32 \times5,32 * 5,True
+25.png,SOLVED_LOCAL,,,,158.4,123 \times3,123 * 3,True
+26.png,SOLVED_LOCAL,,,,171.8,81 \div9,81 ÷ 9,True
+27.png,SOLVED_LOCAL,,,,159.6,72 \div8,72 ÷ 8,True
+28.png,SOLVED_LOCAL,,,,202.9,144 \div12,144 ÷ 12,True
+29.png,SOLVED_LOCAL,,,,209.0,300 \div15,300 ÷ 15,True
+3.png,SOLVED_LOCAL,,,,181.5,6 \times2,6 * 2,True
+30.png,SOLVED_LOCAL,,,,196.2,980 \div14,980 ÷ 14,True
+31.png,SOLVED_LOCAL,,,,161.9,5+4 \times2,5 + 4 * 2,True
+32.png,SOLVED_LOCAL,,,,195.3,( 8+4 ) \div2,( 8 + 4 ) ÷ 2,True
+33.png,SOLVED_LOCAL,,,,211.0,3 \times( 7-2 ),3 * (7 - 2),True
+34.png,SOLVED_LOCAL,,,,168.3,9+12 \div3,9  + 12 ÷ 3,True
+35.png,SOLVED_LOCAL,,,,208.4,( 25-3 ) \times2,(25 - 3) * 2,True
+36.png,SOLVED_LOCAL,,,,172.2,3 \times3 \times3,3 * 3 * 3,True
+37.png,SOLVED_LOCAL,,,,199.1,4 \times4 \times2-3,4 *4 * 2 - 3,True
+38.png,SOLVED_LOCAL,,,,196.5,0.5+0.3,0.5 + 0.3,True
+39.png,SOLVED_LOCAL,,,,175.4,2.7-1.4,2.7 - 1.4,True
+4.png,SOLVED_LOCAL,,,,174.6,9 \div3,9 ÷ 3,True
+40.png,SOLVED_LOCAL,,,,177.4,3.6+2,3.6 + 2,True
+41.png,SOLVED_LOCAL,,,,184.1,7.2 \div1.2,7.2 ÷ 1.2,True
+42.png,SOLVED_LOCAL,,,,191.0,5.5+2.5,5.5 + 2.5,True
+43.png,SOLVED_LOCAL,,,,215.5,( 10+5 ) \times2-6,(10 + 5 ) * 2 - 6,True
+44.png,SOLVED_LOCAL,,,,218.6,3 \times( 4+6 ) \div2,3* (4 + 6) ÷ 2,True
+45.png,SOLVED_LOCAL,,,,218.2,50 \div( 5+5 ) \times3,50 ÷ (5 + 5) * 4,False
+46.png,NEED_API,ocr_sanity_gate,Standalone 'x' looks like a misread multiplication operator.,,192.8,( 20-8 ) x 3+5,(20 - 8 ) * 3 + 5,False
+47.png,SOLVED_LOCAL,,,,232.6,100-( 25+15 ) \times2,100 - (25 + 15) * 2,True
+48.png,SOLVED_LOCAL,,,,165.7,121+7,14 + 7,False
+49.png,SOLVED_LOCAL,,,,170.8,55-23,55 - 23,True
+5.png,NEED_API,translation_failed,Unsupported relational expression (BooleanTrue): only equations using '=' are supported.,,158.2,7 \neq2,7 + 2,False
+50.png,SOLVED_LOCAL,,,,151.1,8 \times6,8 * 6,True
+51.png,SOLVED_LOCAL,,,,182.4,64 \div8,64 ÷ 8,True
+52.png,SOLVED_LOCAL,,,,175.0,( 12+6 ) \times2,(12 + 6 ) * 2,True
+53.png,SOLVED_LOCAL,,,,203.5,125 \div( 5 \times5 ),125 ÷ (5 * 5),True
+54.png,SOLVED_LOCAL,,,,179.5,9 \times9-20,9 * 9 - 20,True
+55.png,SOLVED_LOCAL,,,,199.0,20 \div50+8,(20 ÷ 50) + 8,True
+56.png,SOLVED_LOCAL,,,,193.7,( 18-3 ) \times4,(18 - 3) * 4,True
+57.png,SOLVED_LOCAL,,,,238.8,( 10 \times2 )-( 3 \times4 ),(10 * 2 ) - (3 * 4),True
+58.png,SOLVED_LOCAL,,,,199.7,( 9+1 ) \times( 9-1 ),(9 + 1) * (9 - 1),True
+59.png,SOLVED_LOCAL,,,,185.5,4 \times( 3+5 )-7,4 * (3 + 5) - 7,True
+6.png,SOLVED_LOCAL,,,,142.2,10-x,(10 - 4),False
+60.png,SOLVED_LOCAL,,,,159.3,8 \times( 7-3 ),8 * (7 - 3),True
+7.png,SOLVED_LOCAL,,,,156.5,5 \times3,5 * 3,True
+8.png,SOLVED_LOCAL,,,,158.9,12 \div y,12 ÷ 4,False
+9.png,SOLVED_LOCAL,,,,134.3,2+6,2 + 6,True
