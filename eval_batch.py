@@ -40,6 +40,12 @@ def _compact_latex(text: str) -> str:
     )
     compact = re.sub(r"\s+", "", stripped)
 
+    # SymPy's parser silently reads a standalone "x" between operands as
+    # multiplication. That is an OCR bug the router escalates, so do not turn
+    # it into an equivalent "*" expression here: keep the comparison honest.
+    if re.search(r"(?<=[0-9)])\s+x\s+(?=[0-9(])", stripped):
+        return compact
+
     try:
         # strict=True keeps malformed OCR from being silently "recovered".
         expression = parse_latex(compact, strict=True)
