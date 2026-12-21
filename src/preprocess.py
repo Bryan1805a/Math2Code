@@ -43,11 +43,13 @@ def preprocess_image(
     input_path: str | Path,
     output_path: str | Path,
     max_dim: int = 1200,
-    use_threshold: bool = True,
+    use_threshold: bool = False,
     pad_px: int = 24,
     auto_crop: bool = True,
 ) -> Path:
     # Clean a raw formula photo (grayscale, resize, optional threshold, white border).
+    # Thresholding stays opt-in: on the fixed handwritten set it reduced the
+    # normalized OCR match rate from 56/60 (grayscale) to 51/60.
     in_path = Path(input_path)
     out_path = Path(output_path)
 
