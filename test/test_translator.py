@@ -96,6 +96,12 @@ def test_non_equality_relations_are_rejected(bad_latex):
     assert "relation" in (res.error or "").lower()
 
 
+def test_unprintable_sympy_expression_fails_without_crashing():
+    res = latex_to_python(r"\int x dx")
+    assert res.success is False
+    assert "Failed to generate Python" in (res.error or "")
+
+
 @pytest.mark.parametrize("bad_latex", [r"x^", r"x +"])
 def test_malformed_latex_fails_instead_of_recovering(bad_latex):
     res = latex_to_python(bad_latex)
