@@ -77,7 +77,16 @@ def main() -> None:
     parser.add_argument("--out", default="eval/results.csv")
     parser.add_argument("--min-confidence", type=float, default=0.70)
     parser.add_argument("--no-preprocess", action="store_true")
-    parser.add_argument("--no-threshold", action="store_true")
+    parser.add_argument(
+        "--threshold",
+        action="store_true",
+        help="Opt in to adaptive thresholding (lower accuracy on the fixed handwritten set).",
+    )
+    parser.add_argument(
+        "--no-threshold",
+        action="store_true",
+        help="Deprecated: grayscale is now the default; kept for backwards compatibility.",
+    )
     args = parser.parse_args()
 
     # Check image directory location
@@ -106,7 +115,7 @@ def main() -> None:
             target_path = preprocess_image(
                 img_path,
                 Path(args.preprocessed_dir) / img_path.name,
-                use_threshold=not args.no_threshold,
+                use_threshold=args.threshold and not args.no_threshold,
             )
 
         # Routing to local OCR or API
