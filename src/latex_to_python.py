@@ -87,7 +87,16 @@ def latex_to_python(latex: str, func_name: str = "formula") -> TranslationResult
         target_expr = parsed
 
     variables = sorted(str(sym) for sym in target_expr.free_symbols)
-    py_expr = pycode(target_expr)
+    try:
+        py_expr = pycode(target_expr)
+    except Exception as exc:
+        # SymPy can parse constructs that its Python printer cannot emit
+        # (e.g. unevaluated integrals or sums). Escalate instead of crashing.
+        return TranslationResult(
+            success=False,
+            variables=variables,
+            error=f"Failed to generate Python for this expression: {type(exc).__name__}: {exc}",
+        )
 
     args = ", ".join(variables)
     lines = []
