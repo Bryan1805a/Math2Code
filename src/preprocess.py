@@ -1,5 +1,42 @@
 from pathlib import Path
 import cv2
+import numpy as np
+
+
+def _crop_white_margins(gray: np.ndarray, margin_px: int) -> np.ndarray:
+    """Crop a mostly-white page down to its ink, keeping a white safety margin.
+
+    Some clean printed datasets (im2latex) render a small formula in the middle
+    of a full page. Formula OCR needs the formula to fill its input, so only
+    auto-crop when the image really is a white page with sparse ink; ordinary
+    phone photos with gray backgrounds are left untouched.
+    """
+    height, width = gray.shape
+    near_white = gray >= 245
+    if near_white.mean() < 0.90:
+        return gray
+
+    ink = gray < 220
+    if not ink.any():
+        return gray
+
+    ys, xs = np.nonzero(ink)
+    x0, x1 = int(xs.min()), int(xs.max()) + 1
+    y0, y1 = int(ys.min()), int(ys.max()) + 1
+    content_area = (x1 - x0) * (y1 - y0)
+    if content_area > 0.25 * width * height:
+        return gray
+
+    crop = gray[y0:y1, x0:x1]
+    return cv2.copyMakeBorder(
+        crop,
+        margin_px,
+        margin_px,
+        margin_px,
+        margin_px,
+        cv2.BORDER_CONSTANT,
+        value=255,
+    )
 
 
 def preprocess_image(
@@ -8,6 +45,7 @@ def preprocess_image(
     max_dim: int = 1200,
     use_threshold: bool = True,
     pad_px: int = 24,
+    auto_crop: bool = True,
 ) -> Path:
     # Clean a raw formula photo (grayscale, resize, optional threshold, white border).
     in_path = Path(input_path)
@@ -20,6 +58,9 @@ def preprocess_image(
 
     # Transform image to gray
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+    if auto_crop:
+        gray = _crop_white_margins(gray, pad_px)
 
     # Cap resolution so adaptive threshold block size behaves consistently across cameras.
     height, width = gray.shape
