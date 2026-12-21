@@ -1,0 +1,61 @@
+filename,ground_truth_latex,source_split,source_index
+fef08c286e.png,"\mathcal{H}_{WI}=-i\overline{\underline{\psi }}\gamma _{\mu }\cdot G_{W}%\underline{A}_{\mu }\underline{\psi }-\underline{\overline{\psi }}\cdotM_{W}\cdot \underline{\psi },  \tag{2.5.6}",train,8674
+fef346d0b2.png,"\label{3.8}	S_1^{BW}[\beta,\epsilon,r_B]=\left(\alpha {\partial \over  \partial\alpha}-1\right)W_1[Q_{\alpha,\epsilon_z}]~~~.",train,45885
+fefa079510.png,\frac{\partial S_{n}}{\partial t_{1}^{+}}=-(1-S_{n}^{2})(S_{n+1}-S_{n-1}).\label{mve},train,47653
+ff0169838e.png,"\label{Qnorm}  Q _g(p^2, \kappa^2, \xi_o) |_{p^2 = \kappa^2} = g^2",train,67222
+ff0c67a8de.png,"\label{Ga2sol}   \Gamma^{(2)}_{aa}(k) = \coth{{\beta k^0}\over 2}      \Bigl[ \Gamma^{(2)}_{ar}(k)-\Gamma^{(2)}_{ra}(k)\Bigr]\, ,\qquad    \Gamma^{(2)}_{ar}(k) = \Gamma^{(2)*}_{ra}(k)\, .",train,3366
+ff135168ab.png,"\{  Q_{1},  Q_{1}\}=\{  Q_{2},  Q_{2}\}=\tilde{H},",train,14519
+ff13b04a1a.png,"\label{14}R^{1}_{2} = - 2i \frac {dg_{1} \wedge d\overline{g}_{1}} {(1-g_{1}\overline{g}_{1})^{2}},~~~R^{3}_{4} = +2i \frac {dg_{2}\wedge d\overline{g}_{2}} {(1+ g_{2}\overline{g}_{2})^{2}},",train,93394
+ff15323d1a.png,"{\bf Z}_n: \phi_{D_i} \rightarrow \phi_{D_{i+1}},\label{eq:r52}",train,31658
+ff19756996.png,"t_\infty^{p,q}=\frac{\sin(q\phi)\sin((q+2)\phi)}{\sin^2\phi},\qquad1+t_\infty^{p,q}=\frac{\sin^2((q+1)\phi)}{\sin^2\phi}",train,96907
+ff1ccfa912.png,\label{eq7_0}\Pi_1^{\beta} (m_0)=\frac{\lambda}{2}\int_0^{\infty }\frac{dp ~ p^2}{2\pi^2} \frac {n_B(\omega)}{\omega_p(m_0)}.,train,4835
+ff1e268431.png,K_\infty=x_0^{d-2p-1}\sum_{\mu=0}^p (-)^\mu  x^{i_\mu} dx^{i_0}...         \widehat{dx^{i_\mu}}... dx^{i_p}.,validate,7590
+ff1e502337.png,"ds^2=\sum_{i=1}^{N+1}(d\phi^i)^2=\sum_{i,j=1}^Ng_{ij}d\phi^id\phi^j\label{lineelement}",train,26609
+ff2133c0cf.png,ds^2 = - dt^2 + (1-b t^2)^2 dx^2    \label{R=T-dust},train,53172
+ff248744ff.png,\label{eq:E}t(u+\pi/8)t(u-\pi/8)=\phi(u+\pi/4)\phi(u-\pi/4)-\phi(u)\phi(u+\pi/2),test,90089
+ff27b8ee84.png,"\label{functional}Z^W=\int {{\cal D} \gamma \over \Omega_{Sdiff}} ~{\rm exp}(i \Gamma^W (\gamma)),",train,59298
+ff39790762.png,"A(r) = -\frac{1}{4} \ln Y , \qquad B(r)  =  \frac{1}{4} \ln[f_+f_-] - A(r)",train,3764
+ff3a3c157b.png,"\label{g5}\frac{d}{dt} \int d\mu_{C_t} (\phi ) A(\phi ) = \frac{1}{2} \int d\mu_{C_t} (\phi )  \langle \frac{\delta }{\delta \phi }\ , \dot C_t \ \frac{\delta }{\delta \phi } \rangle A(\phi ).",train,45212
+ff3bfb40f2.png,"\label{V}V=  f \phi~ (\vec T  \vec U) ~\frac{1-\gamma_5}{2} ~,",test,4298
+ff42587f1a.png,"{\int}d^{4}x\left(m^{2}<\rho>+\frac{\lambda}{3!}<\rho>^{3}-\frac{\delta^{4}(0)}{<\rho>}\right)+e^{2}<\rho>TrD_{\mu\nu}(x-x')=0,",train,29042
+ff45d36023.png,\sum_{m=0}^{2r}\left\{K_1 \sqrt{\dot x^2_{+ml}(0)}+K_2 \sqrt{x^2_{+ml}(l)}\right\}=h_{2r+1}.\label{c13},train,23678
+ff464cdd24.png,"E_n= \frac{1}{2}\left( \frac{(n-\frac{1}{2})\pi}{l} \right)^2      ~~~~{\rm for} ~n=1,2,3,\cdots.",train,45411
+ff50ed84bb.png,"\label{M2M2}z_{\alpha\beta}= m\pmatrix{ \gamma^{0}_{ab}\delta_{qp} + {\cal P}^{(-)}_{aq ~bp} & 0 \cr 0 & {\cal P}^{(-)}{}^{ab}_{\dot{q}\dot{p}} }=\Sigma_{i=1}^{24}\lambda_\alpha^i \lambda_\beta^i  \; ,",train,69043
+ff54408f6d.png,"\vec{v}_2 =-\frac{m^2_1}{m^2_3}\vec{v}_1,\quad\vec{v}_1 =-\frac{m^2_2}{m^2_3}\vec{v}_2,\label{lambda2}",train,35920
+ff575b85f7.png,"d{\cal A} =  dt \, dz \, \frac{ z_{max}^2  }{z^2 \sqrt{ z_{max}^4 - z^4 } }.",train,36686
+ff5983881b.png,\label{vacvalue}\phi (\equiv v)= \sqrt{\frac{2\mu^2}{\lambda}}\; \exp\left[\frac{\lambda(10+ \ln 3) - 96 \pi^2}{20\lambda}\right].,train,7398
+ff5d014880.png,"S_{CS}=\frac{1}{2\phi_*}\int_{\widetilde{\mathrm{D}p}}dx^p\frac{d\phi}{dx^p}\wedge C_p=\int_{\mathrm{D}(p-1)}C_p,",train,31189
+ff5d66560d.png,"{\cal M}=M(\infty)=4\pi\int_0^\infty\left[r^2\left({\cal U}(f,h,u)+\alpha^2{\cal K}(f,h,u)\right)-\eta^2\right]e^{-P(r)} \ ,",train,162
+ff63018164.png,"t(\nu)q(\nu)=a^Nq(\nu+2i\eta)+b^Nq(\nu-2i\eta)\,.",train,13636
+ff666c0081.png,\Lambda_-= {1 \over 2} \gamma^0 \gamma^-={1 \over 4} \gamma^+ \gamma^-=                                         {1 \over 2} \left(\begin{array}{cc}                                         1 & -\sigma_3 \\ -\sigma_3 & 1                                         \end{array}\right) \;.,validate,72370
+ff6acfb354.png,S_{\rm eff}^{\rm CS}=-i \frac{N_f}{2}\frac{1}{4\pi}\frac{m}{|m|}\int d^3x\epsilon^{\mu\nu\rho}A_\mu \partial_\nu A_\rho\label{indquad},train,18794
+ff6b16889f.png,"H(x,y)=\sum_n(-1)^nE_n\phi_n(x)\phi_n(y). \label{e11}",train,60082
+ff7b865e8b.png,"\pmatrix{1 & -2\,\tan\alpha \cr 0 & 1} = R_{-}SR_{+} .",train,79789
+ff7cb05568.png,e^{2\nu}=\frac{1}{3}(8H^2(r)-5)\label{Gdef2},train,21397
+ff8028c261.png,d\rho^2 + \sin^2 \rho (d \Omega_{2(n-1)}^{FS})^2,train,91550
+ff847a7559.png,"{\overline D}F|=\phi, D{\overline F}|={\overline\phi},{\overline D}H|=h, D{\overline H}|={\overline h}.",train,45047
+ff8a5b1b24.png,"\left ({1\over -t}\right )  {2\Gamma (1+ {n \over 2}) \over\Gamma ({n\over 2})} ~,\label{rad}",train,12121
+ff8c344978.png,"\label{lced}  \langle J_{+ - }\rangle = \frac{1}{2}\langle J^{\,00} - J^{\,33} \rangle = - \frac{\pi ^{2}}{90 \, L^{4}} \, .",train,83736
+ff9d0e59d4.png,"U_{i_1\,\,i_2}^{\,\,j_1\,\,j_2}V_{j_1\,\,j_2}^{\,\,p_1\,\,p_2}.\label{prod}",test,4605
+ffab7bf237.png,\phi^4  - {1\over12}E_4          + {2\over3}\phi^2 E_2 + {5\over12}E_2^2,train,74009
+ffad18b34e.png,"\langle \psi (x) \, \bar{\psi}(\tilde{x})\rangle_w =\langle1\rangle_w\Omega^{-1}(x)\Omega^{-1}(\tilde{x})\, S_o(x,\,\tilde{x})\label{416}",train,40259
+ffb2cc985d.png,\label{oursbound}S_{max} \simeq S_{BH}^{3/4}\ .,train,100561
+ffb3599a07.png,"[S^0] ~~~~~u(x,t)=2k^2{\rm cosech}^2 \theta.",train,3516
+ffb5ca6e20.png,"e_1=\wp(\omega_1),\quad   e_2=\wp(\omega_2),\quad   e_3=\wp(\omega_3),\quad \omega_2\equiv -(\omega_1+\omega_3).   \label{defeis}",validate,46550
+ffb74c2682.png,\label{eqglob}-\frac{1}{\cosh^{d-1}\tau}\partial_\tau(\cosh^{d-1}\tau \partial_{\tau}\phi)+\frac{1}{\cosh^{d}\tau}\nabla_{S^{d-1}}^2\phi-m^2\phi=0 \ .,test,22516
+ffb9960e19.png,"\xi^\mu(x)=a^\mu +\lambda_M^{\mu\nu}x_\nu+\lambda_D x^\mu+(x^2\Lambda_K^\mu-2x^\mu x\cdot \Lambda_K) \,. \label{ximu}",validate,56681
+ffbc559d8f.png,"%1ds^{2} = ds^2_0 + F(u,\mbox{\boldmath $y$}) du^2 \; , \hspace{.4in}ds^2_0 = -dudv+ d\mbox{\boldmath $y$}^{2} \; ,\label{L1}",train,3868
+ffbd780258.png,"\varepsilon (x,x)=(-1)^{(\left| x\right| -1)\left| x\right| }=1",train,37976
+ffc121051d.png,{\cal A}^0 = -\frac{1}{16 \pi} \int d^4x F_{\mu\nu}(x) F^{\mu\nu}(x)   - m \int d\tau.\label{scriptA0c},train,68352
+ffc6265400.png,"G^{AB}x^\mu_{,A}x^\nu_{,B}R_{\mu\rho\sigma\nu}n^\rho_\perp n^\sigma_\perp=\frac{\dot{H}}{(\dot{f}-Hf)^2-1}-2H^2,",train,62996
+ffc88da858.png,\label{E358}	\sum_{b\vert n_b=n}X_b=X\alpha^{n-2},train,7256
+ffd18ff0fc.png,"\delta \left( p\right) \star \delta \left( x\right) =\frac{1}{\pi \left|\theta \right| }\exp \left( -\frac{2ixp}{\theta }\right) ,\quad \delta\left( x\right) \star \delta \left( p\right) =\frac{1}{\pi \left| \theta\right| }\exp \left( \frac{2ixp}{\theta }\right) .",train,2483
+ffdcbf10c3.png,"\label{veldsr1}v_i \vert_{_{DSR1}} = \frac{2 \lambda p_i}{1 - e^{- 2 \lambda p_0} + \lambda^2 p^2} \; , \; \; \;  v_i \vert_{_{DSR2}} = v_i \vert_{_{Example}} = \frac{p_i}{p_0} \; .",train,87140
+ffdebef311.png,\label{eq4}|R_\ell|^2 \sim {1\over v} \; {|\Gamma (\ell + 1+i\eta)|^2\over (\Gamma(2\ell+1))^2}\;(2kr)^{2\ell} e^{-\pi\eta} = {m\over \hbar} \; {2^{2\ell}\over(\Gamma(2\ell+1))^2}\; e^{-\pi\eta} k^{2\ell-1} r^{2\ell}|\Gamma (\ell + 1+i\eta)|^2,test,32206
+ffe6d16a74.png,"\nabla^2_{S^{d-1}}Y_{Lj}=-L(L+d-2)Y_{Lj} \ ,",train,94930
+ffe6eae359.png,"{\cal Z} (p,q) = \frac{1}{2^{11} \pi^4} \frac{1}{\epsilon} +\mbox{finite part},\label{2.10e}",train,12181
+fff46f4e3d.png,"H_{d}(a_0,a^{\dag }_0,g)=\sum ^{\infty }_{n=0}E_{n}(g)|n><n|.",train,90938
+fff80b3b9c.png,J=\sum_{n=0}^{\infty} J^{(n)}[\phi]\label{1.2},train,83062
+fff84eda39.png,"\left[ H, N_\ell\right] \;=\; 0~,~~\left[ N_\ell, N_k\right] \;=\;0~,~~\ell, k \;=\; 1,\ldots,L~,\label{4.1}",train,36201
+fff9477947.png,"\left[ L , \left(L^{2}\right)_{\geq 1} \right] =  - \left(2J_{1} +J_{0}^{2} - J_{0,x}\right)_{x} + \partial^{-1} \left(2J_{0}J_{1} +J_{1,x}\right)",train,7885
+fffd617779.png,"S_{\min}= \int_{t_{\rm i}}^{t_{\rm f}} dt \, \sum_{j=1}^{3} r_j \left[ 1-\frac{1}{6} (\dot{{\bf z}}_{j{\rm T}_j}^2+ \dot{{\bf z}}_{M {\rm T}_j}^2 + \dot{{\bf z}}_{j{\rm T}_j} \cdot \dot{{\bf z}}_{M {\rm T}_j})+ \ldots \right]",train,19541
