@@ -1,0 +1,10 @@
+dataset,experiment,use_threshold,auto_crop,pad_px,solved_local,runtime_ok,normalized_matches,need_api,decision,notes
+printed_simple,grayscale_autocrop_pad24,0,1,24,59,59,58,1,KEEP,"Baseline default; only misses 48004121fc (notation ambiguity) and 73fbc1caf2 (aligned wrapper)"
+printed_simple,adaptive_autocrop_pad24,1,1,24,59,59,58,1,REJECT,"Ties printed baseline but loses handwritten accuracy (56 -> 51 matches)"
+printed_simple,grayscale_autocrop_pad0,0,1,0,59,59,58,1,REJECT,"No accuracy gain; different misses (55a5d7f80f, 70843d4753)"
+printed_simple,grayscale_autocrop_pad8,0,1,8,59,59,58,1,REJECT,"No accuracy gain; misses 48004121fc, 55a5d7f80f"
+printed_simple,grayscale_autocrop_pad16,0,1,16,60,60,58,0,TIE,"Solves all 60 but matches stay 58/60 and handwritten matches fall 56 -> 53; keep pad24"
+printed_simple,grayscale_autocrop_pad20,0,1,20,58,58,56,2,REJECT,"Lower printed accuracy; misses 10ed0cfff8,48004121fc,55a5d7f80f,70843d4753"
+printed_simple,grayscale_autocrop_pad32,0,1,32,57,57,56,3,REJECT,"Lower accuracy; misses 192f8e49aa,24deee481d,70843d4753,7755edaee1"
+printed_simple,grayscale_autocrop_pad48,0,1,48,58,58,58,2,REJECT,"No accuracy gain over pad24; misses 70843d4753,75adc1aeb8"
+printed_simple,grayscale_noautocrop_pad24,0,0,24,10,9,0,50,REJECT,"Catastrophic: full-page input hides formula; only 10 solved, 0 matches, 1 runtime failure"
