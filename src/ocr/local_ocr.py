@@ -8,12 +8,41 @@ def normalize_formula_latex(latex: str) -> str:
 
     The recognition model emits multi-digit numbers one token at a time
     ("1 0 2") and decimals with spaces around the dot ("0 . 5"). It also reads
-    the trailing "=" written on the worksheet, which is not part of the
-    expression we want to translate.
+    the trailing "=" written on the worksheet and sentence punctuation, which
+    are not part of the expression we want to translate. Printed formulas also
+    come back with equivalent LaTeX spellings such as ``\\cfrac`` or
+    ``\\operatorname{c o s}`` that need to be normalized before parsing.
     """
     text = latex.strip()
     if not text:
         return text
+
+    # Canonicalize common LaTeX command aliases emitted by the OCR model.
+    text = re.sub(r"\\(?:[cdt]frac|frac)(?![A-Za-z])", r"\\frac", text)
+    text = re.sub(r"\\protect(?![A-Za-z])", "", text)
+    text = re.sub(r"\\boldsymbol\s*\{([^{}]*)\}", r"\1", text)
+    text = re.sub(r"\\bm\s*\{([^{}]*)\}", r"\1", text)
+    text = re.sub(r"\\(?:l|r)?vert(?![A-Za-z])", "|", text)
+    text = re.sub(r"\\sqrt\s*([0-9A-Za-z])(?![A-Za-z0-9])", r"\\sqrt{\1}", text)
+
+    def _normalize_operatorname(match: re.Match[str]) -> str:
+        name = re.sub(r"\s+", "", match.group(1))
+        if name in {
+            "sin", "cos", "tan", "cot", "sec", "csc",
+            "sinh", "cosh", "tanh", "coth",
+            "arcsin", "arccos", "arctan", "log", "ln", "exp",
+        }:
+            return f"\\{name}"
+        return f"\\operatorname{{{name}}}"
+
+    text = re.sub(r"\\operatorname\s*\{([^{}]*)\}", _normalize_operatorname, text)
+
+    # LaTeX spacing commands are noise around punctuation and operators.
+    text = re.sub(r"\\(?:quad|qquad)(?![A-Za-z])|\\[,;:! ]|~", " ", text)
+    text = re.sub(r"[ \t]+", " ", text).strip()
+
+    # Strip sentence punctuation that appears at the end of rendered formulas.
+    text = re.sub(r"[\s.,;:]+$", "", text)
 
     # Join digits that the model separated: "1 0 2" -> "102".
     text = re.sub(r"(?<=\d)\s+(?=\d)", "", text)
@@ -21,7 +50,7 @@ def normalize_formula_latex(latex: str) -> str:
     text = re.sub(r"(?<=\d)\s*\.\s*(?=\d)", ".", text)
     # Drop a dangling equals sign (and stray punctuation after it): "3+4=" -> "3+4".
     text = re.sub(r"\s*=\s*[:;]?\s*$", "", text)
-    return text.strip()
+    return re.sub(r"[\s.,;:]+$", "", text).strip()
 
 
 class LocalFormulaOCR:
