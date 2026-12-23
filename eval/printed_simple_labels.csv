@@ -1,0 +1,61 @@
+filename,ground_truth_latex,category,variables,source_split,source_index,source_hash,source_raw_latex
+7ee433dd13.png,E = 4 \pi,equation,pi,test,85592,7ee433dd13,"E 	=         4 \pi%        \int d \theta d \phi \sin \theta        \Bigg\{                \bigg( \frac{1}{2} - \mu^2 r^2 \bigg) v^2                + \lambda r^2 v^4         \Bigg\},        \label{doublet energy for 1/2}"
+794341e4e4.png,c=\frac{3l}{2G},fraction/equation,G l,test,50736,794341e4e4,"c=\frac{3l}{2G}\,.  \label{Central Charge}"
+4c96b3c985.png,A^{(n)} C=C G^{(n)},power/equation,C G n,test,487,4c96b3c985,A^{(n)} C=C G^{(n)}. \label{eq:adjintern}
+4d507ada4b.png,G^{-2}(k)=\frac{k^4}{k^2+m^2},fraction/power/equation,k m,test,26428,4d507ada4b,G^{-2}(k)=\frac{k^4}{k^2+m^2}\label{solution}
+766b5625d6.png,r = \sqrt{d} \left( 1 - \frac{1}{2N} \right),root/fraction/equation,N d,test,62401,766b5625d6,r = \sqrt{d} \left( 1 - \frac{1}{2N} \right).\label{eq:radius}
+2a82f6861b.png,r^{-1/2}\cos\left(\frac{\sqrt{7}}{2}\ln(r)\right),trig/root/fraction/power,r,test,1248,2a82f6861b,r^{-1/2}\cos\left(\frac{\sqrt{7}}{2}\ln(r)\right)
+e9a97b12df.png,r = F^{2}/2 + 2 F + ( 1 + F/2) ( F^{2} + 4 F)^{1/2},power/equation,F,test,79204,e9a97b12df,r = F^{2}/2 + 2 F + ( 1 + F/2) ( F^{2} + 4 F)^{1/2}.\label{111}
+3c58c5d035.png,B^{G} (r) = - \frac{26}{3} \left ( r^{2} - \frac{1}{4} \right ),fraction/power/equation,r,test,3332,3c58c5d035,B^{G} (r) = - \frac{26}{3} \left ( r^{2} - \frac{1}{4} \right )
+257e74d906.png,E(T)=\frac{1}{15}\pi ^{2}T^{4},fraction/power/equation,T pi,test,22505,257e74d906,E(T)=\frac{1}{15}\pi ^{2}T^{4}.  \label{black12}
+512e355507.png,E_N(0)=-\frac{\pi}{6 L}(N^2-1),fraction/power/equation,L N pi,test,34155,512e355507,E_N(0)=-\frac{\pi}{6 L}(N^2-1).\label{38}
+79559d165f.png,C(-1)=-\frac{1}{4\pi a^2},fraction/power/equation,a pi,test,101072,79559d165f,C(-1)=-\frac{1}{4\pi a^2}.\label{e_3_29}
+40cb3acddf.png,M^{(1)}=-\frac{m}{2\pi},fraction/power/equation,m pi,test,12782,40cb3acddf,"\label{eq:res}  M^{(1)}=-\frac{m}{2\pi}\,."
+3fea7f3d25.png,"dim(n,n,0)=\frac{1}{6}\left(2n+3\right)\left(n+1\right)^2 \left(n+2\right)^2",fraction/power/equation,n,test,81195,3fea7f3d25,"dim(n,n,0)=\frac{1}{6}\left(2n+3\right)\left(n+1\right)^2                      \left(n+2\right)^2 ."
+48e95c1ac6.png,z(a)=\sqrt{1+\frac{|a|^2}{2N}} a,root/fraction/power/equation,N a,test,51722,48e95c1ac6,"z(a)=\sqrt{1+\frac{|a|^2}{2N}}\,a \label{z(a)}"
+429f0aeb71.png,H = - B^{-1} V,power/equation,B V,validate,39233,429f0aeb71,H = - B^{-1} V\label{commutingquantities}
+13e27dbf53.png,e^{2f} = \frac{A^2}{r^2},fraction/power/equation,A r,validate,87154,13e27dbf53,"\label{eq:bc11}  e^{2f}\,=\,\frac{A^2}{r^2},"
+2fe9e7635b.png,U(f)=f^2\left(1+(1-f^2)^2\right),power/equation,f,validate,30479,2fe9e7635b,U(f)=f^2\left(1+(1-f^2)^2\right)  \label{Uf}
+3cf51a505f.png,F = \frac{1}{2}x -\frac{1}{2}\ln x + 2gx^2,fraction/power/equation,g x,validate,97914,3cf51a505f,F = \frac{1}{2}x -\frac{1}{2}\ln x + 2gx^2.
+6348058b9e.png,L=p^{-2}+\frac{rs}{\sqrt{(1+r^{2})(1+s^{2})}}+\frac{p^{2}}{4(1+r^{2})(1+s^{2})},root/fraction/power/equation,p r s,validate,30984,6348058b9e,\label{A16}L=p^{-2}+\frac{rs}{\sqrt{(1+r^{2})(1+s^{2})}}+\frac{p^{2}}{4(1+r^{2})(1+s^{2})}
+70843d4753.png,v^2,power,v,train,38226,70843d4753,v^2 %       = \frac{a_2}{2 a_4}        = \frac{5}{4 \lambda} \left( 1 - \frac{1}{\mu^2 r^2} \right) \mu^2        \quad \mbox{for} \quad	r > \frac{1}{\mu}.%        = \frac{5}{4 \lambda} \left( 1 - \frac{2 \xi^2}{r^2} \right) \mu^2.        \label{VEV of q=1}
+123345ae39.png,S=-T,equation,T,train,2083,123345ae39,S=-T%%TCIMACRO{\dint }%BeginExpansion\displaystyle \int %EndExpansiond\tau %TCIMACRO{\dint }%BeginExpansion\displaystyle \int %EndExpansiond\sigma \sqrt{G}.  \label{azione.ng.1}
+364edecc30.png,b=1+3/D,equation,D,train,103340,364edecc30,"b=1+3/D\,\,\,\,\,,\,\,\,\,\,\label{eq:scaling}"
+4ffe01adec.png,R(r) = C + D/r,equation,C D r,train,57882,4ffe01adec,R(r) = C + D/r \ .                                   \label{IISol4d}
+3e3c9dca37.png,Q^2=H,power/equation,H,train,7672,3e3c9dca37,Q^2=H                                                     \label{B10}
+75adc1aeb8.png,x^N+y^N=z^N,power/equation,N z,train,24337,75adc1aeb8,x^N+y^N=z^N.                                           \label{2.2}
+53fe7129ad.png,T = g^{-1}Pg,power/equation,P g,train,51782,53fe7129ad,T = g^{-1}Pg\ \ .                      \label{Orb}
+1ee6c289db.png,p=\frac{r}{s-r},fraction/equation,r s,train,74675,1ee6c289db,"\label{p-rs}\displaystyle p=\frac{r}{s-r}\, \, ."
+5dc7b5fdee.png,m = \frac{g}{e},fraction/equation,e g,train,77997,5dc7b5fdee,m = \frac{g}{e}.                                           \label{mass}
+66776d5dda.png,m+n = \frac{N+m-1}{2},fraction/equation,N m,train,85150,66776d5dda,"\label{e:complete21}m+n = \frac{N+m-1}{2},"
+1d53f7df9f.png,L=\frac{1}{pc}\frac{1}{T},fraction/equation,T c p,train,90608,1d53f7df9f,L=\frac{1}{pc}\frac{1}{T}~.  \label{bhsize}
+192f8e49aa.png,d = 13 -\frac{6}{k+2} - 6(k+2),fraction/equation,k,train,4594,192f8e49aa,\label{eq:d(k)}  d = 13 -\frac{6}{k+2} - 6(k+2)
+5af5f78b8a.png,p(s) = \frac{3(s + 1)}{2s + 3},fraction/equation,s,train,11883,5af5f78b8a,"p(s) = \frac{3(s + 1)}{2s + 3} \,.\label{eq11b}"
+3df2d041c3.png,z=\frac{1}{2} \left( w+\frac{1}{y} \right),fraction/equation,w y,train,85348,3df2d041c3,z=\frac{1}{2} \left( w+\frac{1}{y} \right)\label{zitow}
+51ba71488c.png,q(D-2)=(q+r)^{2},power/equation,q r,train,46533,51ba71488c,q(D-2)=(q+r)^{2}                                         \label{42}
+6fa64bbddc.png,z=\frac{r^{2}}{a^{2}},fraction/power/equation,a r,train,26721,6fa64bbddc,"z=\frac{r^{2}}{a^{2}}\,,                    \label{novar}"
+533f4427e6.png,c = 1 - \frac{6(1-g)^2}{g},fraction/power/equation,g,train,22489,533f4427e6,c = 1 - \frac{6(1-g)^2}{g}.\label{eqn:conformal}
+56f53e6325.png,V(q) = aq^2 + \frac{g}{q^2},fraction/power/equation,a g q,train,28529,56f53e6325,\label{f23}  V(q) = aq^2 + \frac{g}{q^2}.
+1dd5d34448.png,W(x) = \frac{x^3}{3} - a^2 x,fraction/power/equation,a x,train,110,1dd5d34448,"W(x) = \frac{x^3}{3} - a^2 x,        \label{eq:supercube}"
+43acb98267.png,V (r) =\frac{-15v^4}{16 r^7},fraction/power/equation,r v,train,34362,43acb98267,V (r) =\frac{-15v^4}{16\;r^7}.\label{eq:scattering-potential}
+10ed0cfff8.png,H(r) = 1 + \frac{k}{r^{8-p}},fraction/power/equation,k p r,train,54704,10ed0cfff8,"\label{harm}H(r) = 1 + \frac{k}{r^{8-p}}\ ,"
+a54fd94d88.png,K=\frac{9}{4}U^{3}+3T^{2}U-W^{3},fraction/power/equation,T U W,train,61320,a54fd94d88,K=\frac{9}{4}U^{3}+3T^{2}U-W^{3}\; . \label{k1}
+1dbab026cb.png,V(q )= \frac{1}{2}(q^2 - 1)^2 -F q,fraction/power/equation,F q,train,66832,1dbab026cb,V(q )= \frac{1}{2}(q^2 - 1)^2 -F q .\label{v1}
+1adebb3199.png,y =\left(\frac{3+b}{3x^4+b}\right)x^3,fraction/power/equation,b x,train,19128,1adebb3199,"y =\left(\frac{3+b}{3x^4+b}\right)x^3, \label{traj}"
+dccba2afc0.png,A = 1 + \frac{2}{7-p} \frac{Q}{y^{7-p}},fraction/power/equation,Q p y,train,22179,dccba2afc0,A = 1 + \frac{2}{7-p} \frac{Q}{y^{7-p}} \ .                  \label{DefineA}
+55a5d7f80f.png,f^{2}=1-\frac{2m}{r}-\frac{r^{2}}{l^{2}},fraction/power/equation,l m r,train,48025,55a5d7f80f,f^{2}=1-\frac{2m}{r}-\frac{r^{2}}{l^{2}}.  \label{f2}
+4c55d78a7e.png,y^2=(x-\frac {2}{3}u)(x+\frac {1}{3}u)^2,fraction/power/equation,u x,train,95338,4c55d78a7e,y^2=(x-\frac {2}{3}u)(x+\frac {1}{3}u)^2.
+3b4f411aa1.png,h = N \left[1 - \frac{1}{4} m^2 r^2\right],fraction/power/equation,N m r,train,53730,3b4f411aa1,h = N \left[1 - \frac{1}{4} m^2 r^2\right]
+73fbc1caf2.png,k = \sqrt{1+b^{2} + a^{2}b^{2}},root/power/equation,a b,train,22986,73fbc1caf2,k = \sqrt{1+b^{2} + a^{2}b^{2}}\label{eq:kay}
+531a8aa0b8.png,f(x) = ( \sqrt{x} + \sqrt{b} )^2,root/power/equation,b x,train,62758,531a8aa0b8,"f(x) = ( \sqrt{x} + \sqrt{b} )^2 \, ,      \label{eq:deff}"
+7755edaee1.png,k + \frac{1}{k} = \sqrt{8} L - 2,root/fraction/equation,L,train,15005,7755edaee1,\label{quadratic}   k + \frac{1}{k} = \sqrt{8} L - 2.
+5789dbab12.png,K = \frac{(2c-1)}{4 \sqrt{3} (1+c)(2c+1)},root/fraction/equation,c,train,23780,5789dbab12,"K = \frac{(2c-1)}{4\,\sqrt{3} \,(1+c)(2c+1)} \:."
+1661cd5960.png,b = \sqrt{x^2 - \frac{(x \cdot v)^2}{v^2} },root/fraction/power/equation,v x,train,22234,1661cd5960,b = \sqrt{x^2 - \frac{(x \cdot v)^2}{v^2} }.
+66a075d2cf.png,u=\left( -\frac{q}{2} + \sqrt{d} \right)^{1/3},root/fraction/power/equation,d q,train,48251,66a075d2cf,u=\left( -\frac{q}{2} + \sqrt{d} \right)^{1/3}\label{udef}
+2f2f133f45.png,V(q) = \frac{g}{\sin^2 q},trig/fraction/power/equation,g q,train,97820,2f2f133f45,"\label{f2.31}  V(q) = \frac{g}{\sin^2 q},"
+22de00e72b.png,f(q)= - \frac{1}{\cosh ^2q},trig/fraction/power/equation,q,train,62540,22de00e72b,\label{f3.2}  f(q)= - \frac{1}{\cosh ^2q}.
+6e91443b66.png,R(t)=-72 \frac{4-\cos^2 t }{(8+\cos^2 t )^2},trig/fraction/power/equation,t,train,79762,6e91443b66,R(t)=-72\; \frac{4-\cos^2 t }{(8+\cos^2 t )^2}
+48004121fc.png,\sqrt{1+H^2r^2}\cos Ht=C,trig/root/power/equation,C,train,67440,48004121fc,\label{eq:circularD}\sqrt{1+H^2r^2}\cos Ht=C
+2f48f1e6c9.png,F=\frac{1}{2}x-\frac{1}{2}\ln x+2gx^2 -2g^2 x^4,fraction/power/equation,g x,train,51232,2f48f1e6c9,F=\frac{1}{2}x-\frac{1}{2}\ln x+2gx^2 -2g^2 x^4 .
+24deee481d.png,f = \left(\frac{n+1}{2n} t\right)^{\frac{2n}{n+1}},fraction/power/equation,n t,train,36003,24deee481d,"f = \left(\frac{n+1}{2n}\,t\right)^{\frac{2n}{n+1}}\ ."
+5ae6eb6e17.png,\frac{F}{u^6} = (\frac{v}{u})^3 \frac{w}{u} + (\frac{v}{u})^2,fraction/power/equation,u v w,train,7614,5ae6eb6e17,"\frac{F}{u^6} = (\frac{v}{u})^3 \frac{w}{u} + (\frac{v}{u})^2 ,"
