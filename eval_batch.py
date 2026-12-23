@@ -87,6 +87,17 @@ def main() -> None:
         action="store_true",
         help="Deprecated: grayscale is now the default; kept for backwards compatibility.",
     )
+    parser.add_argument(
+        "--no-auto-crop",
+        action="store_true",
+        help="Disable automatic cropping of sparse ink on near-white pages.",
+    )
+    parser.add_argument(
+        "--pad-px",
+        type=int,
+        default=24,
+        help="White border padding added around the preprocessed image.",
+    )
     args = parser.parse_args()
 
     # Check image directory location
@@ -116,6 +127,8 @@ def main() -> None:
                 img_path,
                 Path(args.preprocessed_dir) / img_path.name,
                 use_threshold=args.threshold and not args.no_threshold,
+                pad_px=args.pad_px,
+                auto_crop=not args.no_auto_crop,
             )
 
         # Routing to local OCR or API
