@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math2Code — Printed formula to Python</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]],
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+        processEscapes: true
+      },
+      svg: { fontCache: "global" },
+      options: {
+        skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+      }
+    };
+  </script>
+  <script defer src="/static/vendor/tex-svg.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">∑</div>
+      <div>
+        <h1>Math2Code</h1>
+        <p>Printed formula → editable LaTeX → runnable Python</p>
+      </div>
+    </div>
+    <div id="statusPill" class="status-pill idle" role="status" aria-live="polite">
+      <span class="status-dot"></span>
+      <span id="statusPillText">Waiting for an image</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar" aria-label="Image input">
+      <div id="dropZone" class="drop-zone" tabindex="0" role="button"
+           aria-label="Drop a formula image here or click to choose a file">
+        <span class="upload-icon" aria-hidden="true">⇧</span>
+        <span><strong>Drop a printed formula image</strong> or click to browse</span>
+        <span class="muted">PNG, JPG, JPEG, WEBP or BMP · up to 15 MB</span>
+      </div>
+      <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
+      <div class="sample-picker">
+        <label for="sampleSelect">Or try a benchmark sample</label>
+        <select id="sampleSelect">
+          <option value="">Choose a printed formula…</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="banner" class="banner hidden" role="alert">
+      <strong id="bannerTitle"></strong>
+      <span id="bannerDetail"></span>
+    </section>
+
+    <section class="workspace" aria-label="Formula workspace">
+      <article class="panel image-panel">
+        <div class="panel-heading">
+          <span class="step">1</span>
+          <div>
+            <h2>Cropped image</h2>
+            <p>What the local OCR model sees</p>
+          </div>
+        </div>
+        <div class="image-stage" id="imageStage">
+          <div id="imagePlaceholder" class="placeholder">
+            <div class="placeholder-icon" aria-hidden="true">🖼</div>
+            <p>Your cropped formula will appear here.</p>
+          </div>
+          <img id="processedImage" alt="Cropped and preprocessed formula" hidden>
+        </div>
+        <div class="image-meta">
+          <span id="fileName" class="file-name">No image loaded</span>
+          <button id="viewOriginalBtn" class="text-button" type="button" hidden>View original</button>
+        </div>
+        <div class="ocr-meta" id="ocrMeta" hidden>
+          <div><span class="meta-label">OCR time</span><span id="ocrTime">—</span></div>
+          <div><span class="meta-label">Confidence</span><span id="ocrConfidence">not reported</span></div>
+        </div>
+      </article>
+
+      <article class="panel latex-panel">
+        <div class="panel-heading">
+          <span class="step">2</span>
+          <div>
+            <h2>LaTeX</h2>
+            <p>Edit any misread symbol — the preview and Python update live</p>
+          </div>
+        </div>
+        <label class="sr-only" for="latexInput">Editable LaTeX</label>
+        <textarea id="latexInput" spellcheck="false" autocomplete="off"
+                  placeholder="Upload an image to recognize its formula…"></textarea>
+        <div class="preview-heading">
+          <span>Rendered preview</span>
+          <span id="previewSpinner" class="mini-spinner" hidden></span>
+        </div>
+        <div id="latexPreview" class="latex-preview" aria-live="polite">
+          <span class="preview-placeholder">The live rendered formula appears here.</span>
+        </div>
+        <p class="hint">OCR runs on upload only. After that, your edited LaTeX is sent straight to the translator.</p>
+      </article>
+
+      <article class="panel code-panel">
+        <div class="panel-heading">
+          <span class="step">3</span>
+          <div>
+            <h2>Generated Python</h2>
+            <p id="codeSubtitle">Validated with <code>ast.parse</code></p>
+          </div>
+          <button id="copyBtn" class="copy-button" type="button" disabled>Copy</button>
+        </div>
+        <div class="code-wrap">
+          <div class="code-topbar"><span class="traffic"></span><span class="traffic"></span><span class="traffic"></span><span class="code-lang">python</span></div>
+          <pre><code id="codeOutput"># Upload a formula to generate a Python function.</code></pre>
+        </div>
+        <div id="translationDetail" class="translation-detail"></div>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <span>Local-first: Pix2Text OCR · deterministic LaTeX guards · SymPy translation · AST validation</span>
+  </footer>
+</body>
+</html>
