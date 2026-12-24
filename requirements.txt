@@ -17,3 +17,7 @@ onnxruntime==1.32.0
 sympy==1.14.0
 antlr4-python3-runtime==4.11.1
 pytest==9.1.1
+
+# Milestone 4 web UI.
+fastapi==0.168.4
+uvicorn==0.58.0
